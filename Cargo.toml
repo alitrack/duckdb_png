@@ -9,3 +9,10 @@ png = "0.18.1"
 [lib]
 crate-type=["cdylib"]
 name="pngsql"
+
+# The community CI builds the Wasm target as an --example staticlib
+# (cargo build --target wasm32-unknown-emscripten --example png).
+[[example]]
+name = "png"
+path = "src/wasm_lib.rs"
+crate-type = ["staticlib"]
