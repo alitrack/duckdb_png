@@ -11,7 +11,10 @@ use std::{
 macro_rules! check {
     ($expr:expr,$err:ident,$info:expr) => {
         if let Err(e) = $expr {
-            $err($info, CString::new(e).unwrap().as_ptr());
+            $err(
+                $info,
+                CString::new(&*e.replace('\0', " ")).unwrap().as_ptr(),
+            );
             return;
         }
     };
