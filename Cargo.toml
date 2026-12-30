@@ -1,0 +1,11 @@
+[package]
+name = "duckdb_png"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libduckdb-sys = { version = "=1.20001.0", features = ["loadable-extension"] }
+png = "0.18.1"
+[lib]
+crate-type=["cdylib"]
+name="pngsql"

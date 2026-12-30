@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+files=()
+while (( $# )); do
+ case "$1" in
+ -o) shift; out=$1;;
+ *.rlib|*.o|*.a) files+=("$1");;
+ esac
+ shift
+done
+ld=("$(rustc --print sysroot)"/lib/rustlib/*/bin/rust-lld)
+exec "${ld[0]}" -flavor wasm --shared --no-export-dynamic --gc-sections --experimental-pic --no-entry --allow-undefined --export=png_init_c_api --strip-debug -o "$out" "${files[@]}"
