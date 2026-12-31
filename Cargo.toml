@@ -7,8 +7,10 @@ edition = "2021"
 libduckdb-sys = { version = "=1.20001.0", features = ["loadable-extension"] }
 png = "0.18.1"
 [lib]
+# Community CI (rust.Makefile) copies target/release/lib<name>.so, expecting
+# the crate name to equal the extension name — keep them in sync.
 crate-type=["cdylib"]
-name="pngsql"
+name="png"
 
 # The community CI builds the Wasm target as an --example staticlib
 # (cargo build --target wasm32-unknown-emscripten --example png).
